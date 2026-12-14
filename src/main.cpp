@@ -13,7 +13,7 @@ ez::Drive chassis(
 
     15,      // IMU Port
     2.75,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
-    150);   // Wheel RPM = cartridge * (motor gear / wheel gear)
+    450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // Uncomment the trackers you're using here!
 // - `8` and `9` are smart ports (making these negative will reverse the sensor)
@@ -59,11 +59,12 @@ void initialize() {
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
      
-      {"Turn\n\nTurn 3 times.", turn_example},
-      {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
-      {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
-      {"Swing Turn\n\nSwing in an 'S' curve", swing_example},
-      {"Motion Chaining\n\nDrive forward, turn, and come back, but blend everything together :D", motion_chaining},
+      {"TEST Auton Skills\n\n DF.", auton_skills},
+      {"Auton Skills\n\n DF.", turn_example},
+      {"Auton Near Side \n\n15s", drive_and_turn},
+      {"Auton for alliance color facing out\n\nSpin toggle 2X more", wait_until_change_speed},
+      {"Far Side Auton\n\nno int middle", swing_example},
+      {"DF", motion_chaining},
       {"Combine all 3 movements", combining_movements},
       {"Interference\n\nAfter driving forward, robot performs differently if interfered or not", interfered_example},
       {"Simple Odom\n\nThis is the same as the drive example, but it uses odom instead!", odom_drive_example},
@@ -268,17 +269,21 @@ if (master.get_digital(DIGITAL_UP)) {
     if (master.get_digital(DIGITAL_L2)) {
       Leftlift.move(128);
       Rightlift.move(-128);
+      clamplift.move(-32);
     }
     else if (master.get_digital(DIGITAL_L1)) {
       Leftlift.move(-128);
       Rightlift.move(128);
+      clamplift.move(32);
     }
     else {
       
       Leftlift.set_brake_mode(MOTOR_BRAKE_HOLD);
       Rightlift.set_brake_mode(MOTOR_BRAKE_HOLD);
+      clamplift.set_brake_mode(MOTOR_BRAKE_HOLD);
       Leftlift.brake();
       Rightlift.brake();
+      clamplift.brake();
       //Leftlift.move(0);
      //Rightlift.move(0);
     }
@@ -286,9 +291,22 @@ if (master.get_digital(DIGITAL_UP)) {
     if (master.get_digital(DIGITAL_X)) {
       Clamp.set(true);
     }
+    else if (master.get_digital(DIGITAL_Y)) {
+    Leftlift.move(127);
+    Rightlift.move(-127);
+    pros::delay(600);
+      Clamp.set(true);
+    Leftlift.brake();
+    Rightlift.brake();
+    while (master.get_digital(DIGITAL_Y))
+      Intake.move(128);
+      pros::delay(600);
+    }
     else {
+      
       Clamp.set(false);
     }
+
     if (master.get_digital(DIGITAL_R2)) {
       Clampmotor.move(128);
     }

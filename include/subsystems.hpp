@@ -12,5 +12,7 @@ inline pros::Motor Clampmotor(14);
 inline ez::Piston Clamp('A');
 inline pros::Motor Toggle(19);
 inline pros::Motor Intake(18);
+inline pros::Motor clamplift(6);
+inline pros::Optical optical_sensor(20);
 // inline pros::Motor intake(1);
 // inline pros::adi::DigitalIn limit_switch('A');

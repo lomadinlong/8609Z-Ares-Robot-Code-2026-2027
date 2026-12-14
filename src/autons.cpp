@@ -51,6 +51,45 @@ void default_constants() {
 ///
 // 15 Second autonomous
 ///
+void auton_skills() {
+  //Our Auton Skills code
+  chassis.pid_drive_set(5_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_drive_set(-10_in, DRIVE_SPEED, true);
+  pros::delay(1000);
+  Toggle.move(128);
+  pros::delay(175);
+  Toggle.brake();
+  chassis.pid_drive_set(3_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_turn_set(50_deg, TURN_SPEED);
+  Rightlift.move_absolute(1440, 127);
+  Leftlift.move_absolute(-1440, 127);
+  chassis.pid_wait();
+  chassis.pid_drive_set(15_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  Rightlift.move_absolute(0, 127);
+  Leftlift.move_absolute(0, 127);
+  pros::delay(600);
+  Clampmotor.move(-127);
+  chassis.pid_drive_set(-9_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_turn_set(13_deg, TURN_SPEED);
+  chassis.pid_wait();
+  chassis.pid_drive_set(25.25_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  Clampmotor.move(127);
+  pros::delay(150);
+  Rightlift.move_absolute(2800, 127);
+  Leftlift.move_absolute(-2800, 127);
+  pros::delay(1000);
+  chassis.pid_turn_set(136_deg, TURN_SPEED);
+  chassis.pid_wait();
+  chassis.pid_drive_set(10_in, DRIVE_SPEED, true);
+  
+
+
+}
 ///
 // another auton coded in from vex vr
 ///
@@ -58,60 +97,70 @@ void default_constants() {
 ///
 // Turn Example
 ///
-void turn_example() {
- 
+void drive_and_turn() {
   Rightlift.move(127);
   Leftlift.move(-127);
   pros::delay(650);
   Rightlift.brake();
   Leftlift.brake();
-  chassis.pid_drive_set(11_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, true);
   pros::delay(1000);
-  Rightlift.move_absolute(0, 127);
-  Leftlift.move_absolute(0, 127);
-  pros::delay(700);
-  Clampmotor.move(-127);
+  Rightlift.move(-127);
+  Leftlift.move(127);
   pros::delay(500);
+  Clampmotor.move(-127);
+  pros::delay(150);
+  Rightlift.brake();
+  Leftlift.brake();
+  pros::delay(350);
   Clampmotor.brake();
   chassis.pid_drive_set(-8_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_turn_set(82_deg, TURN_SPEED);
   chassis.pid_wait();
-  chassis.pid_drive_set(7.5_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(8.5_in, DRIVE_SPEED, true);
   chassis.pid_wait();
   Clampmotor.move(127);
   Rightlift.move(127);
   Leftlift.move(-127);
+  pros::delay(500);
   chassis.pid_drive_set(-7.5_in, DRIVE_SPEED, true);
-  pros::delay(1100);
+  pros::delay(1000);
   Clampmotor.brake();
   Rightlift.brake();
   Leftlift.brake();
   chassis.pid_wait();
-  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  chassis.pid_turn_set(-12_deg, TURN_SPEED);
   chassis.pid_wait();
-  chassis.pid_drive_set(8_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, true);
   chassis.pid_wait();
   Rightlift.move_absolute(0, 127);
   Leftlift.move_absolute(0, 127);
-  pros::delay(250);
+  pros::delay(600);
   Clampmotor.move(-127);
   chassis.pid_drive_set(-7.5_in, DRIVE_SPEED, true);
   pros::delay(500);
-  chassis.pid_turn_set(135_deg, TURN_SPEED);
+  chassis.pid_turn_set(125_deg, TURN_SPEED);
   pros::delay(500);
   
   chassis.pid_drive_set(-32_in, 127, true);
   pros::delay(2000);
   chassis.pid_turn_set(45_deg, 127);
   pros::delay(500);
-  chassis.pid_drive_set(-8_in, 127, true);
+  chassis.pid_drive_set(-14_in, 127, true);
   pros::delay(700);
-  Toggle.move(64);
-  pros::delay(700);
+  Toggle.move(128);
+  pros::delay(145);
   Toggle.brake();
-
-
+// comp back chassis.pid_drive_set(8_in, 127, true);
+  // skills back chassis.pid_drive_set(44_in, 127, true);
+  //skills continue
+  chassis.drive_angle_set(3);
+  chassis.pid_wait();
+  chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 127, 64);
+  chassis.pid_wait();
+  chassis.pid_drive_set(36_in, 127);
+  
 }
 ///
 // Turn Example
@@ -125,71 +174,171 @@ void DF() {
 ///
 // Combining Turn + Drive
 ///
-void drive_and_turn() {
-  chassis.pid_drive_set(24_in, DRIVE_SPEED, true);
+void turn_example() {
+  Rightlift.move(127);
+  Leftlift.move(-127);
+  pros::delay(650);
+  Rightlift.brake();
+  Leftlift.brake();
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, true);
+  pros::delay(1000);
+  Rightlift.move(-127);
+  Leftlift.move(127);
+  pros::delay(500);
+  Clampmotor.move(-127);
+  pros::delay(150);
+  Rightlift.brake();
+  Leftlift.brake();
+  pros::delay(350);
+  Clampmotor.brake();
+  chassis.pid_drive_set(-8_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-
-  chassis.pid_turn_set(45_deg, TURN_SPEED);
+  chassis.pid_turn_set(82_deg, TURN_SPEED);
   chassis.pid_wait();
-
-  chassis.pid_turn_set(-45_deg, TURN_SPEED);
+  chassis.pid_drive_set(8.5_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-
-  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  Clampmotor.move(127);
+  Rightlift.move(127);
+  Leftlift.move(-127);
+  pros::delay(500);
+  chassis.pid_drive_set(-7.5_in, DRIVE_SPEED, true);
+  pros::delay(1000);
+  Clampmotor.brake();
+  Rightlift.brake();
+  Leftlift.brake();
   chassis.pid_wait();
-
-  chassis.pid_drive_set(-24_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(-12_deg, TURN_SPEED);
   chassis.pid_wait();
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  Rightlift.move_absolute(0, 127);
+  Leftlift.move_absolute(0, 127);
+  pros::delay(600);
+  Clampmotor.move(-127);
+  chassis.pid_drive_set(-7_in, DRIVE_SPEED, true);
+  pros::delay(500);
+  chassis.pid_turn_set(125_deg, TURN_SPEED);
+  pros::delay(500);
+  
+  chassis.pid_drive_set(-32_in, 127, true);
+  pros::delay(2000);
+  chassis.pid_turn_set(45_deg, 127);
+  pros::delay(500);
+  chassis.pid_drive_set(-14_in, 127, true);
+  pros::delay(700);
+  Toggle.move(128);
+  pros::delay(145);
+  Toggle.brake();
+// comp back chassis.pid_drive_set(8_in, 127, true);
+  chassis.pid_drive_set(4_in, 127, true);
+  chassis.pid_wait();
+  //skills continue
+  //chassis.drive_angle_set(3);
+  //chassis.pid_wait();
+  //chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 127, 64);
+  //chassis.pid_wait();
+  //chassis.pid_drive_set(36_in, 127);
 }
 
 ///
 // Wait Until and Changing Max Speed
 ///
 void wait_until_change_speed() {
-  // pid_wait_until will wait until the robot gets to a desired position
-
-  // When the robot gets to 6 inches slowly, the robot will travel the remaining distance at full speed
-  chassis.pid_drive_set(24_in, 30, true);
-  chassis.pid_wait_until(6_in);
-  chassis.pid_speed_max_set(DRIVE_SPEED);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
+  Rightlift.move(127);
+  Leftlift.move(-127);
+  pros::delay(650);
+  Rightlift.brake();
+  Leftlift.brake();
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, true);
+  pros::delay(1000);
+  Rightlift.move(-127);
+  Leftlift.move(127);
+  pros::delay(500);
+  Clampmotor.move(-127);
+  pros::delay(150);
+  Rightlift.brake();
+  Leftlift.brake();
+  pros::delay(350);
+  Clampmotor.brake();
+  chassis.pid_drive_set(-8_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-
-  chassis.pid_turn_set(45_deg, TURN_SPEED);
+  chassis.pid_turn_set(88_deg, TURN_SPEED);
   chassis.pid_wait();
-
-  chassis.pid_turn_set(-45_deg, TURN_SPEED);
+  chassis.pid_drive_set(8.5_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-
-  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  Clampmotor.move(127);
+  Rightlift.move(127);
+  Leftlift.move(-127);
+  pros::delay(500);
+  chassis.pid_drive_set(-7.5_in, DRIVE_SPEED, true);
+  pros::delay(1000);
+  Clampmotor.brake();
+  Rightlift.brake();
+  Leftlift.brake();
   chassis.pid_wait();
-
-  // When the robot gets to -6 inches slowly, the robot will travel the remaining distance at full speed
-  chassis.pid_drive_set(-24_in, 30, true);
-  chassis.pid_wait_until(-6_in);
-  chassis.pid_speed_max_set(DRIVE_SPEED);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
+  chassis.pid_turn_set(-12_deg, TURN_SPEED);
   chassis.pid_wait();
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  Rightlift.move_absolute(0, 127);
+  Leftlift.move_absolute(0, 127);
+  pros::delay(600);
+  Clampmotor.move(-127);
+  chassis.pid_drive_set(-7.5_in, DRIVE_SPEED, true);
+  pros::delay(500);
+  chassis.pid_turn_set(135_deg, TURN_SPEED);
+  pros::delay(500);
+  
+  chassis.pid_drive_set(-32_in, 127, true);
+  pros::delay(2000);
+  chassis.pid_turn_set(45_deg, 127);
+  pros::delay(500);
+  chassis.pid_drive_set(-14_in, 127, true);
+  pros::delay(700);
+  Toggle.move(128);
+  pros::delay(170);
+  Toggle.brake();
+  chassis.pid_drive_set(8_in, 127, true);
+  chassis.pid_wait();
+  
 }
 
 ///
 // Swing Example
 ///
 void swing_example() {
-  // The first parameter is ez::LEFT_SWING or ez::RIGHT_SWING
-  // The second parameter is the target in degrees
-  // The third parameter is the speed of the moving side of the drive
-  // The fourth parameter is the speed of the still side of the drive, this allows for wider arcs
+  Rightlift.move(127);
+  Leftlift.move(-127);
+  pros::delay(650);
+  Rightlift.brake();
+  Leftlift.brake();
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, true);
+  pros::delay(1000);
+  Rightlift.move(-127);
+  Leftlift.move(127);
+  pros::delay(500);
+  Clampmotor.move(-127);
+  pros::delay(150);
+  Rightlift.brake();
+  Leftlift.brake();
+  pros::delay(350);
+  Clampmotor.brake();
+  chassis.pid_drive_set(-6_in, DRIVE_SPEED, true);
+  pros::delay(500);
+  chassis.pid_turn_set(-45_deg, TURN_SPEED);
+  pros::delay(500);
+  
+  chassis.pid_drive_set(-32_in, 127, true);
+  pros::delay(2000);
+  chassis.pid_turn_set(45_deg, 127);
+  pros::delay(500);
+  chassis.pid_drive_set(-14_in, 127, true);
+  pros::delay(700);
+  Toggle.move(128);
+  pros::delay(145);
+  Toggle.brake();
+// comp back chassis.pid_drive_set(8_in, 127, true);
 
-  chassis.pid_swing_set(ez::LEFT_SWING, 45_deg, SWING_SPEED, 45);
-  chassis.pid_wait();
-
-  chassis.pid_swing_set(ez::RIGHT_SWING, 0_deg, SWING_SPEED, 45);
-  chassis.pid_wait();
-
-  chassis.pid_swing_set(ez::RIGHT_SWING, 45_deg, SWING_SPEED, 45);
-  chassis.pid_wait();
-
-  chassis.pid_swing_set(ez::LEFT_SWING, 0_deg, SWING_SPEED, 45);
-  chassis.pid_wait();
 }
 
 ///
@@ -199,21 +348,9 @@ void motion_chaining() {
   // Motion chaining is where motions all try to blend together instead of individual movements.
   // This works by exiting while the robot is still moving a little bit.
   // To use this, replace pid_wait with pid_wait_quick_chain.
-  chassis.pid_drive_set(24_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(4_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-
-  chassis.pid_turn_set(45_deg, TURN_SPEED);
-  chassis.pid_wait_quick_chain();
-
-  chassis.pid_turn_set(-45_deg, TURN_SPEED);
-  chassis.pid_wait_quick_chain();
-
-  chassis.pid_turn_set(0_deg, TURN_SPEED);
-  chassis.pid_wait();
-
-  // Your final motion should still be a normal pid_wait
-  chassis.pid_drive_set(-24_in, DRIVE_SPEED, true);
-  chassis.pid_wait();
+  pros::delay(2000);
 }
 
 ///
