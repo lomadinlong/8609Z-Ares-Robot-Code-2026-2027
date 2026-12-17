@@ -59,9 +59,9 @@ void initialize() {
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
      
-      {"TEST Auton Skills\n\n DF.", auton_skills},
-      {"Auton Skills\n\n DF.", turn_example},
-      {"Auton Near Side \n\n15s", drive_and_turn},
+      //{"CHANGE THIS IMMEDIATELY IF YOU SEE IT", auton_skills},
+      {"Auton Skills\n\n DF.", SKILLS},
+      {"Auton Near Side \n\n15s",FIFTEEN },
       {"Auton for alliance color facing out\n\nSpin toggle 2X more", wait_until_change_speed},
       {"Far Side Auton\n\nno int middle", swing_example},
       {"DF", motion_chaining},

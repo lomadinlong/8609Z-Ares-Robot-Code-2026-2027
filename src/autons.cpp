@@ -62,7 +62,7 @@ void auton_skills() {
   Toggle.brake();
   chassis.pid_drive_set(3_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(50_deg, TURN_SPEED);
+  chassis.pid_turn_set(45_deg, TURN_SPEED);
   Rightlift.move_absolute(1440, 127);
   Leftlift.move_absolute(-1440, 127);
   chassis.pid_wait();
@@ -74,18 +74,19 @@ void auton_skills() {
   Clampmotor.move(-127);
   chassis.pid_drive_set(-9_in, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(13_deg, TURN_SPEED);
+  chassis.pid_turn_set(14_deg, TURN_SPEED);
   chassis.pid_wait();
-  chassis.pid_drive_set(25.25_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(28_in, DRIVE_SPEED, true);
   chassis.pid_wait();
   Clampmotor.move(127);
   pros::delay(150);
   Rightlift.move_absolute(2800, 127);
   Leftlift.move_absolute(-2800, 127);
   pros::delay(1000);
-  chassis.pid_turn_set(136_deg, TURN_SPEED);
+  chassis.pid_turn_set(160_deg, TURN_SPEED);
   chassis.pid_wait();
   chassis.pid_drive_set(10_in, DRIVE_SPEED, true);
+  chassis.pid_wait();
   
 
 
@@ -95,9 +96,9 @@ void auton_skills() {
 ///
 
 ///
-// Turn Example
+// SKILLS
 ///
-void drive_and_turn() {
+void SKILLS() {
   Rightlift.move(127);
   Leftlift.move(-127);
   pros::delay(650);
@@ -153,13 +154,14 @@ void drive_and_turn() {
   pros::delay(145);
   Toggle.brake();
 // comp back chassis.pid_drive_set(8_in, 127, true);
-  // skills back chassis.pid_drive_set(44_in, 127, true);
+  chassis.pid_drive_set(44_in, 127, true);
+  chassis.pid_wait();
   //skills continue
-  chassis.drive_angle_set(3);
-  chassis.pid_wait();
-  chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 127, 64);
-  chassis.pid_wait();
-  chassis.pid_drive_set(36_in, 127);
+  //chassis.drive_angle_set(3);
+  //chassis.pid_wait();
+  //chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 127, 64);
+  //chassis.pid_wait();
+  //chassis.pid_drive_set(36_in, 127);
   
 }
 ///
@@ -174,7 +176,7 @@ void DF() {
 ///
 // Combining Turn + Drive
 ///
-void turn_example() {
+void FIFTEEN() {
   Rightlift.move(127);
   Leftlift.move(-127);
   pros::delay(650);
